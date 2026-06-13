@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables - contains your API key, never push this
+.env
+
+# Generated at runtime
+backend/chroma_db/
+backend/uploads/
+
+# Frontend
+node_modules/
+dist/
