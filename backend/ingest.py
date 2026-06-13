@@ -135,7 +135,12 @@ def ingest_pdf(file_path: str) -> dict:
     # LangChain calls embeddings.embed_documents(chunk.page_content) for each chunk
     # then stores (text, embedding, metadata) in ChromaDB.
     # This is the computationally expensive step — ~1-3 seconds per PDF page on CPU.
-    vectorstore.add_documents(chunks)
+    # Add in batches to avoid ChromaDB's batch size limit
+    batch_size = 500
+    for i in range(0, len(chunks), batch_size):
+        batch = chunks[i:i + batch_size]
+        vectorstore.add_documents(batch)
+        print(f"[Ingest] Stored batch {i//batch_size + 1}/{(len(chunks)-1)//batch_size + 1}")
 
     print(f"[Ingest] Stored {len(chunks)} chunks in ChromaDB")
     return {
